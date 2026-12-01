@@ -1,0 +1,8 @@
+#Image Docker de l'API : seulement ce qui est nécessaire pour LIRE les données prêtes
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+pandas==3.1.1
+numpy==2.5.5
+pyarrow==26.0.1
+PyYAML==6.0.4
