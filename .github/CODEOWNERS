@@ -1,0 +1,13 @@
+# Les propriétaires sont relecteurs automatiques des PR qui touchent ces dossiers.
+# Remplacer @pseudo-1, @pseudo-2, @pseudo-3 par vos identifiants GitHub, et adapter à la rotation.
+/src/stress_hydrique/ingestion/   @pseudo-1
+/src/stress_hydrique/parsers/     @pseudo-3
+/src/stress_hydrique/quality/     @pseudo-2
+/src/stress_hydrique/transform/   @pseudo-3
+/src/stress_hydrique/ml/          @pseudo-1
+/src/stress_hydrique/api/         @pseudo-2
+/frontend/                        @pseudo-3
+/docker/                          @pseudo-1
+/.github/                         @pseudo-1
+/config/                          @pseudo-2
+/docs/                            @pseudo-2
