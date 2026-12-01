@@ -1,0 +1,66 @@
+# Zones d'étude et points de mesure retenus (cahier des charges, section 5).
+# Les points ont été choisis sur critères chiffrés (qualité >= 85 %, eau < 5 %,
+# amplitude NDVI >= 0,20, contraste en année sèche >= 30 %).
+# Ajouter ou retirer une zone ne demande AUCUNE modification du code.
+version: 1
+selection_rules:
+  min_good_quality_pct: 85
+  max_water_flag_pct: 5
+  min_ndvi_amplitude: 0.20
+  min_dry_year_contrast_pct: 30
+periods:
+  modis_start: "2000-02-18"
+  weather_start: "2000-01-01"
+  train_hydro_years: [2000, 2018]   # campagnes 2000/01 à 2018/19
+  valid_hydro_years: [2019, 2021]   # campagnes 2019/20 à 2021/22
+  test_hydro_years: [2022, 2025]    # campagnes 2022/23 à 2025/26
+zones:
+  chaouia_settat:
+    name: "Chaouia (Settat)"
+    role: "Céréales non irriguées"
+    status: noyau
+    points:
+      - {id: chaouia1, lat: 32.96994, lon: -7.63825, role: principal}
+      - {id: chaouia2, lat: 32.995595, lon: -7.514623, role: secondaire}
+  saiss_meknes:
+    name: "Saïss (Meknès)"
+    role: "Céréales non irriguées et oliviers"
+    status: noyau
+    points:
+      - {id: saiss1, lat: 33.960001, lon: -5.645723, role: principal}
+      - {id: saiss3, lat: 34.044452, lon: -5.608063, role: secondaire}
+  haouz:
+    name: "Haouz (Marrakech)"
+    role: "Semi-aride, irrigation par nappe"
+    status: noyau
+    points:
+      - {id: haouz3, lat: 31.478151, lon: -7.565405, role: principal}
+  souss_massa:
+    name: "Souss-Massa"
+    role: "Aride, irrigation, stations de pluie"
+    status: noyau
+    points:
+      - {id: souss1, lat: 30.356635, lon: -8.963297, role: principal}
+      - {id: souss3, lat: 30.333670, lon: -9.579686, role: reserve}
+  doukkala:
+    name: "Doukkala"
+    role: "Mixte pluvial et irrigué"
+    status: noyau
+    points:
+      - {id: doukkala2, lat: 32.610216, lon: -8.432609, role: principal}
+  gharb:
+    name: "Gharb"
+    role: "Périmètre irrigué (extension)"
+    status: extension
+    points: []
+  tadla:
+    name: "Tadla"
+    role: "Périmètre irrigué (extension)"
+    status: extension
+    points: []
+
+# Rattachement approximatif station -> zone. Les fichiers de pluie n'ont pas de coordonnées
+# (X, Y, Z valent 0) : ce rattachement repose sur le nom de la station et reste une hypothèse.
+stations:
+  131: souss_massa    # ABHSMD (ex-DRH Agadir)
+  6235: souss_massa   # Aït Melloul

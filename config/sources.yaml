@@ -1,0 +1,70 @@
+# Registre des sources (gouvernance). Une fiche par source.
+# Champ "verified" : date du dernier contrôle réel (donnée ouverte et lue).
+version: 1
+sources:
+  - id: nasa_power
+    name: "NASA POWER (météo journalière)"
+    url: "https://power.larc.nasa.gov/"
+    license: "Données ouvertes NASA, sans authentification"
+    access: api
+    resolution: "0,5° x 0,625° (MERRA-2)"
+    period_tested: "2000-01-01 / 2024-12-31"
+    status: verified
+  - id: open_meteo_era5
+    name: "Open-Meteo (réanalyse ERA5)"
+    url: "https://open-meteo.com/"
+    license: "Gratuit non commercial, attribution requise"
+    access: api
+    period_tested: "2000-01-01 / 2024-12-31"
+    status: verified
+  - id: modis_mod13q1
+    name: "MODIS MOD13Q1 v061 via AppEEARS"
+    url: "https://appeears.earthdatacloud.nasa.gov/"
+    license: "Données NASA ouvertes, compte Earthdata gratuit"
+    access: api_async
+    resolution: "250 m, composites de 16 jours"
+    period_tested: "2000-02-18 / 2026-10-16"
+    status: verified
+  - id: datagouv_rain_stations
+    name: "Pluviomètres des agences de bassin (data.gov.ma)"
+    url: "https://data.gov.ma/data/fr/group/agriculture"
+    license: "ODbL (attribution)"
+    access: file_download
+    period_tested: "1967 / 2024 (selon station)"
+    status: verified
+    notes: "Un fichier Excel par station et par année hydrologique ; coordonnées absentes."
+  - id: datagouv_production_vegetale
+    name: "Production végétale 2010-2022 (data.gov.ma)"
+    url: "https://www.data.gov.ma/data/dataset/production-vegetale-2010-2022"
+    license: "ODbL (attribution)"
+    access: file_download
+    period_tested: "2010/11 - 2021/22"
+    status: verified
+    notes: "National pour 10 campagnes ; détail sans clé géographique pour 2020/21 et 2021/22."
+  - id: datagouv_indicateurs
+    name: "Indicateurs sectoriels agriculture et pêche (data.gov.ma)"
+    url: "https://data.gov.ma/data/fr/group/agriculture"
+    license: "ODbL (attribution)"
+    access: file_download
+    period_tested: "2010-15 / 2019-20"
+    status: verified
+  - id: datagouv_dams_tensift
+    name: "Situation journalière des barrages du Tensift"
+    url: "https://data.gov.ma/data/fr/dataset/situation-journaliere-des-barrages-dans-le-bassin-du-tensift"
+    license: "ODbL (attribution)"
+    access: file_download
+    period_tested: "2026-08 / 2026-10"
+    status: not_usable
+    notes: "Trois fichiers mensuels seulement : sert à démontrer l'ingestion, pas de cible."
+  - id: chirps_v3
+    name: "CHIRPS v3 (pluie 0,05°)"
+    url: "https://www.chc.ucsb.edu/data/chirps3"
+    license: "Domaine public"
+    access: file_download
+    status: to_test
+  - id: faostat
+    name: "FAOSTAT (rendements nationaux)"
+    url: "https://www.fao.org/faostat/en/#data/QCL"
+    license: "À reconfirmer (non commercial probable)"
+    access: file_download
+    status: to_test
