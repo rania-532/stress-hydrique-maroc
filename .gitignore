@@ -1,0 +1,38 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+ 
+# Secrets et configuration locale
+.env
+*.pem
+*.key
+ 
+# Données et artefacts (jamais commités : trop lourds ou régénérables)
+data/raw/*
+data/silver/*
+data/gold/*
+data/quarantine/*
+models/*
+reports/*
+mlruns/
+mlflow.db
+!data/**/.gitkeep
+!models/.gitkeep
+!reports/.gitkeep
+ 
+# Frontend
+frontend/node_modules/
+frontend/dist/
+ 
+# Divers
+.DS_Store
+.idea/
+.vscode/
+mlartifacts/
