@@ -78,9 +78,7 @@ def load_indicateurs(path: str | Path) -> pd.DataFrame:
     return pd.DataFrame(records, columns=["section", "indicateur", "campagne", "valeur"])
 
 
-def reconcile_yields(
-    prod_yield: pd.DataFrame, indic: pd.DataFrame, tolerance_qx: float = 0.3
-) -> pd.DataFrame:
+def reconcile_yields(prod_yield: pd.DataFrame, indic: pd.DataFrame, tolerance_qx: float = 0.3) -> pd.DataFrame:
     """Compare le rendement calculé aux indicateurs publiés."""
     reference = indic[
         indic["section"].str.startswith("Rendement") & indic["indicateur"].str.startswith("Céréales")

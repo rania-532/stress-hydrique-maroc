@@ -78,23 +78,17 @@ class AppEEARSClient:
     def login(self) -> None:
         if not (self.username and self.password):
             raise AppEEARSError("EARTHDATA_USERNAME / EARTHDATA_PASSWORD manquants (voir .env)")
-        response = self.session.post(
-            f"{self.base_url}/login", auth=(self.username, self.password), timeout=60
-        )
+        response = self.session.post(f"{self.base_url}/login", auth=(self.username, self.password), timeout=60)
         response.raise_for_status()
         self.token = response.json()["token"]
 
     def submit(self, task: dict) -> str:
-        response = self.session.post(
-            f"{self.base_url}/task", json=task, headers=self._headers(), timeout=60
-        )
+        response = self.session.post(f"{self.base_url}/task", json=task, headers=self._headers(), timeout=60)
         response.raise_for_status()
         return response.json()["task_id"]
 
     def status(self, task_id: str) -> str:
-        response = self.session.get(
-            f"{self.base_url}/task/{task_id}", headers=self._headers(), timeout=60
-        )
+        response = self.session.get(f"{self.base_url}/task/{task_id}", headers=self._headers(), timeout=60)
         response.raise_for_status()
         return response.json().get("status", "unknown")
 
@@ -113,9 +107,7 @@ class AppEEARSClient:
 
     def download_results_csv(self, task_id: str, dest_dir: str | Path) -> Path:
         """Télécharge le fichier ``*-results.csv`` de la tâche terminée."""
-        bundle = self.session.get(
-            f"{self.base_url}/bundle/{task_id}", headers=self._headers(), timeout=60
-        )
+        bundle = self.session.get(f"{self.base_url}/bundle/{task_id}", headers=self._headers(), timeout=60)
         bundle.raise_for_status()
         files = bundle.json().get("files", [])
         target = next((item for item in files if item["file_name"].endswith("-results.csv")), None)
