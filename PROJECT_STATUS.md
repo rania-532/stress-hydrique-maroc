@@ -2,7 +2,7 @@
 
 ## Sprint 1
 
-Statut global : **PARTIELLEMENT TERMINÉ**.
+Statut global : **TERMINÉ ET TESTÉ**.
 
 ### Réalisé
 
@@ -113,3 +113,56 @@ Les trois tests ignorés restent ceux des fixtures agricoles absentes du Sprint 
   appartient aux sprints suivants.
 - Les fichiers non suivis existants liés à MODIS et le fichier au nom corrompu sont conservés sans être
   intégrés au Sprint 2.
+
+## Sprint 3
+
+Statut global : **PARTIELLEMENT TERMINÉ**.
+
+### Réalisé
+
+- S3-01 : règles automatiques de qualité pour météo, MODIS, pluviomètres et rendements.
+- S3-02 : rapports `reports/quality_report.json` et `reports/quality_report.md`.
+- S3-03 : comparaison des pluies des stations avec les sources météo.
+- S3-04 : indice SPI avec période de référence paramétrable.
+- S3-05 : jeux Gold mensuels par zone, scénarios A et B, séparation temporelle et tests anti-fuite.
+- S3-06 : tests du pipeline Silver → qualité → Gold et arrêt sur échec critique.
+- S3-07 : document de gouvernance, lignage, licences et quarantaine.
+- S3-08 : collecte des cinq zones noyau jusqu'en 2026 documentée, avec volumes et incident AppEEARS consignés.
+- Guide `GUIDE_EXECUTION_SPRINT_3.md` ajouté.
+
+### Tests exécutés
+
+- Suite complète pytest : aucun échec ; 3 tests ignorés pour les deux fixtures agricoles officielles absentes.
+- Tests qualité, biais, SPI, Gold et pipeline : réussis.
+- Ruff : `All checks passed!`.
+- Formatage Ruff : `46 files already formatted`.
+- Qualité réelle : 65 règles, 62 réussies, 0 échec critique et 3 avertissements documentés.
+- Gold réel : cinq zones noyau produites, entre 316 et 317 lignes par zone.
+
+### Avertissements connus
+
+- `water_flag_share` dépasse le seuil pour le point `souss3`.
+- L'année hydrologique 2011 d'Aït Melloul est incomplète.
+- Trois stations n'ont pas de coordonnées et sont rattachées par hypothèse.
+- Les tests agricoles restent ignorés tant que les deux fichiers officiels manquants ne sont pas ajoutés ; cela ne bloque pas les règles applicables aux données disponibles.
+
+### Fichiers créés ou modifiés
+
+- `src/stress_hydrique/quality/`
+- `src/stress_hydrique/quality/bias.py`
+- `src/stress_hydrique/indices/`
+- `src/stress_hydrique/transform/gold.py`
+- `src/stress_hydrique/cli.py`
+- `tests/test_quality_rules.py`
+- `tests/test_quality_report.py`
+- `tests/test_bias.py`
+- `tests/test_spi.py`
+- `tests/test_gold.py`
+- `tests/test_cli_pipeline.py`
+- `docs/governance.md`
+- `docs/collecte.md`
+- `GUIDE_EXECUTION_SPRINT_3.md`
+
+### Suite nécessaire
+
+Le Sprint 4 pourra commencer après commit et push de ces changements. Les fichiers MODIS non suivis existants restent hors périmètre et ne doivent pas être ajoutés sans vérification.

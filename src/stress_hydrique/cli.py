@@ -78,7 +78,17 @@ def cmd_stage_demo(args) -> int:
 
 
 def cmd_build_gold(args) -> int:
-    raise NotImplementedError("La construction gold sera activée par le guide du Sprint 3")
+    from .transform import gold
+
+    counts = gold.build_all_gold(
+        config.data_dir() / "silver",
+        config.data_dir() / "gold",
+        config.load_periods(),
+        config.load_zones(),
+        args.source,
+    )
+    print(json.dumps(counts, indent=2))
+    return 0
 
 
 def cmd_train(args) -> int:
@@ -120,7 +130,9 @@ def build_parser() -> argparse.ArgumentParser:
     stage = sub.add_parser("stage-demo", help="Copier les fichiers de tests dans la zone brute")
     stage.add_argument("--fixtures", type=Path, default=None)
     stage.set_defaults(func=cmd_stage_demo)
-    sub.add_parser("build-gold", help="Construire le jeu de données mensuel").set_defaults(func=cmd_build_gold)
+    gold_parser = sub.add_parser("build-gold", help="Construire le jeu de données mensuel")
+    gold_parser.add_argument("--source", choices=["open_meteo", "nasa_power"], default="open_meteo")
+    gold_parser.set_defaults(func=cmd_build_gold)
     train = sub.add_parser("train", help="Entraîner et comparer un modèle")
     train.add_argument("--zone")
     train.add_argument("--scenario", choices=["A", "B"], default="A")
