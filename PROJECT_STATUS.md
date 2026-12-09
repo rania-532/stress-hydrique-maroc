@@ -63,3 +63,53 @@ formatés.
 3. Réaliser les vérifications manuelles AppEEARS, CKAN et Databricks.
 4. Compléter les ADR avec les résultats et les signatures.
 5. Rejouer la suite complète et vérifier la CI GitHub.
+
+## Sprint 2
+
+Statut global : **PARTIELLEMENT TERMINÉ**.
+
+### Réalisé
+
+- S2-01 : zone brute, sidecars de provenance, SHA-256 et départ incrémental.
+- S2-02 : CLI `python -m stress_hydrique` et aide des commandes du pipeline.
+- S2-03 : DAG Airflow mensuel ajouté et syntaxiquement valide.
+- S2-04 : staging hors ligne des fixtures disponibles.
+- S2-05 : couche silver météo, MODIS, stations et agriculture avec quarantaine.
+- S2-06 : dictionnaire de données.
+- S2-07 : ADR de l'architecture en trois couches.
+- Guide d'exécution du Sprint 2 ajouté.
+
+### Tests exécutés
+
+- Ruff sur `src` et `tests` : réussi.
+- Aide CLI : réussie.
+- Syntaxe du DAG compilée en mémoire : réussie.
+- Suite pytest : **37 passed, 3 skipped, 1 warning**.
+
+Les trois tests ignorés restent ceux des fixtures agricoles absentes du Sprint 1.
+
+### Fichiers créés ou modifiés
+
+- `src/stress_hydrique/ingestion/bronze.py`
+- `src/stress_hydrique/cli.py`
+- `src/stress_hydrique/__main__.py`
+- `src/stress_hydrique/demo.py`
+- `src/stress_hydrique/transform/__init__.py`
+- `src/stress_hydrique/transform/silver.py`
+- `orchestration/airflow/dags/stress_hydrique_dag.py`
+- `tests/test_bronze.py`
+- `tests/test_cli.py`
+- `tests/test_demo.py`
+- `docs/data_dictionary.md`
+- `docs/adr/0001-architecture-en-couches.md`
+- `GUIDE_EXECUTION_SPRINT_2.md`
+
+### Problèmes connus
+
+- Airflow n'est pas installé et le DAG n'a pas été chargé dans une interface Airflow.
+- Les données agricoles officielles manquent encore ; les tests silver agricoles n'ont donc pas été
+  ajoutés comme validation réussie.
+- Les commandes `build-gold`, `train`, `drift` et `serve` sont exposées dans la CLI mais leur logique
+  appartient aux sprints suivants.
+- Les fichiers non suivis existants liés à MODIS et le fichier au nom corrompu sont conservés sans être
+  intégrés au Sprint 2.
