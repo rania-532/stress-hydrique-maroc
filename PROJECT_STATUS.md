@@ -116,7 +116,7 @@ Les trois tests ignorés restent ceux des fixtures agricoles absentes du Sprint 
 
 ## Sprint 3
 
-Statut global : **PARTIELLEMENT TERMINÉ**.
+Statut global : **TERMINÉ ET TESTÉ**.
 
 ### Réalisé
 
@@ -165,4 +165,43 @@ Statut global : **PARTIELLEMENT TERMINÉ**.
 
 ### Suite nécessaire
 
-Le Sprint 4 pourra commencer après commit et push de ces changements. Les fichiers MODIS non suivis existants restent hors périmètre et ne doivent pas être ajoutés sans vérification.
+Le Sprint 4 est désormais implémenté dans le même dossier.
+
+## Sprint 4
+
+Statut global : **PARTIELLEMENT TERMINÉ**.
+
+### Réalisé
+
+- Métriques RMSE/MAE, scores de compétence, événements et baselines.
+- Promotion contrôlée contre persistance et climatologie sur validation et test.
+- Entraînement Ridge, Random Forest et HistGradientBoosting pour les scénarios A et B.
+- Journalisation MLflow et artefacts Joblib, JSON et Parquet.
+- Détection PSI/KS et rapports de dérive par zone.
+- API FastAPI read-only et tests 404/422.
+- Structure frontend Vite/React, configuration Nginx et proxy API.
+- Docker Compose API + frontend, API non exposée directement, utilisateur API UID 10001.
+- Runbook, résultats observés et smoke test.
+
+### Validation réelle
+
+- `pytest tests -q --basetemp ...` : **73 passed, 3 skipped**.
+- Ruff check sur `src` et `tests` : **All checks passed**.
+- Modèles exécutés pour 5 zones × 2 sources × 2 scénarios.
+- Docker Compose : configuration validée par `docker compose config --quiet`.
+- Frontend : non compilé localement, Node/npm absent de l'environnement d'exécution ; compilation prévue dans la CI et le runbook.
+
+### Fichiers principaux
+
+- `src/stress_hydrique/ml/`
+- `src/stress_hydrique/monitoring/`
+- `src/stress_hydrique/api/`
+- `frontend/`
+- `Dockerfile.api`, `docker-compose.yml`, `scripts/`
+- `docs/runbook.md`, `docs/results.md`, `GUIDE_EXECUTION_SPRINT_4.md`
+
+### Points restants
+
+- Installer Node.js/npm pour exécuter réellement `npm install` et `npm run build`.
+- Démarrer Docker Desktop puis exécuter `docker compose up --build -d` et `scripts/smoke_test.sh`.
+- Revoir les alertes de dérive avec l'équipe avant toute action de réentraînement.

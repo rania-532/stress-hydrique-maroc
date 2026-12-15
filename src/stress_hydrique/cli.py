@@ -8,6 +8,8 @@ import logging
 import sys
 from pathlib import Path
 
+import pandas as pd
+
 from . import config
 
 log = logging.getLogger("stress_hydrique")
@@ -92,16 +94,54 @@ def cmd_build_gold(args) -> int:
 
 
 def cmd_train(args) -> int:
-    raise NotImplementedError("L'entraînement sera activé par le guide du Sprint 4")
+    from .ml.train import train_zone
+
+    reports = {}
+    gold_dir = config.data_dir() / "gold" / args.source
+    if not gold_dir.exists():
+        gold_dir = config.data_dir() / "gold"
+    models_dir = config.models_dir() if args.source == "open_meteo" else config.models_dir() / args.source
+    zones = [args.zone] if args.zone else [zone.id for zone in config.load_zones(status="noyau").values()]
+    for zone_id in zones:
+        path = gold_dir / f"{zone_id}_dataset.parquet"
+        if not path.exists():
+            continue
+        reports[zone_id] = train_zone(pd.read_parquet(path), zone_id, models_dir, scenario=args.scenario)
+    print(json.dumps(reports, ensure_ascii=False, indent=2, default=str))
+    return 0
 
 
 def cmd_drift(args) -> int:
-    raise NotImplementedError("La dérive sera activée par le guide du Sprint 5")
+    from .monitoring.drift import drift_report
+    from .transform.gold import FEATURES
+
+    reports = {}
+    for zone in config.load_zones(status="noyau").values():
+        path = config.data_dir() / "gold" / f"{zone.id}_dataset.parquet"
+        if not path.exists():
+            continue
+        dataset = pd.read_parquet(path)
+        reference = dataset[dataset["split"] == "train"]
+        current = dataset[dataset["split"].isin(["test", "future"])]
+        report = drift_report(reference, current, FEATURES)
+        output = config.reports_dir() / f"drift_{zone.id}.json"
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(report.to_json(orient="records", indent=2), encoding="utf-8")
+        reports[zone.id] = report.to_dict(orient="records")
+    print(json.dumps(reports, ensure_ascii=False, indent=2, default=str))
+    return 0
 
 
 def cmd_demo(args) -> int:
     args.fixtures = args.fixtures or config.project_root() / "tests" / "fixtures"
-    return cmd_stage_demo(args)
+    cmd_stage_demo(args)
+    cmd_build_silver(args)
+    if cmd_quality(args) != 0:
+        return 1
+    cmd_build_gold(argparse.Namespace(source="open_meteo"))
+    for scenario in ("A", "B"):
+        cmd_train(argparse.Namespace(zone=None, scenario=scenario, source="open_meteo"))
+    return cmd_drift(args)
 
 
 def cmd_serve(args) -> int:
@@ -136,6 +176,7 @@ def build_parser() -> argparse.ArgumentParser:
     train = sub.add_parser("train", help="Entraîner et comparer un modèle")
     train.add_argument("--zone")
     train.add_argument("--scenario", choices=["A", "B"], default="A")
+    train.add_argument("--source", choices=["open_meteo", "nasa_power"], default="open_meteo")
     train.set_defaults(func=cmd_train)
     sub.add_parser("drift", help="Calculer la dérive des variables").set_defaults(func=cmd_drift)
     demo = sub.add_parser("demo", help="Démonstration hors ligne")

@@ -86,6 +86,8 @@ def build_all_gold(silver_dir, gold_dir, periods, zones, source="open_meteo") ->
     modis = pd.read_parquet(silver_dir / "modis_points.parquet")
     weather = pd.read_parquet(silver_dir / "weather_daily.parquet")
     gold_dir.mkdir(parents=True, exist_ok=True)
+    source_dir = gold_dir / source
+    source_dir.mkdir(parents=True, exist_ok=True)
     counts = {}
     for zone in zones.values():
         if zone.status != "noyau":
@@ -96,5 +98,6 @@ def build_all_gold(silver_dir, gold_dir, periods, zones, source="open_meteo") ->
             continue
         path = gold_dir / f"{zone.id}_dataset.parquet"
         dataset.to_parquet(path, index=False)
+        dataset.to_parquet(source_dir / path.name, index=False)
         counts[zone.id] = len(dataset)
     return counts
