@@ -18,7 +18,7 @@ def _json_rows(frame: pd.DataFrame) -> list[dict]:
 
 def zones() -> list[dict]:
     result = []
-    for zone in config.load_zones().values():
+    for zone in config.load_zones(status="noyau").values():
         if zone.points:
             latitude, longitude = zone.weather_point()
         else:
@@ -37,7 +37,7 @@ def zones() -> list[dict]:
 
 
 def zone_exists(zone_id: str) -> bool:
-    return zone_id in config.load_zones()
+    return zone_id in config.load_zones(status="noyau")
 
 
 def gold(zone_id: str) -> pd.DataFrame:
@@ -68,12 +68,22 @@ def timeseries(zone_id: str) -> list[dict]:
     return _json_rows(frame[columns])
 
 
-def forecast(zone_id: str, scenario: str) -> list[dict]:
+def forecast(zone_id: str, scenario: str) -> dict:
     suffix = "_B" if scenario.upper() == "B" else ""
     path = config.models_dir() / f"{zone_id}{suffix}_forecast.parquet"
     if not path.exists():
         raise FileNotFoundError(path)
-    return _json_rows(pd.read_parquet(path))
+    metrics_path = config.models_dir() / f"{zone_id}{suffix}_metrics.json"
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8")) if metrics_path.exists() else {}
+    rows = _json_rows(pd.read_parquet(path))
+    future = next((row for row in rows if row.get("split") == "future"), None)
+    return {
+        "rows": rows,
+        "scenario": scenario.upper(),
+        "model": metrics.get("best_model"),
+        "metrics": metrics.get("test"),
+        "next_month": future,
+    }
 
 
 def quality() -> dict:
@@ -84,4 +94,4 @@ def quality() -> dict:
 
 
 def sources() -> list[dict]:
-    return config.load_sources()
+    return [source for source in config.load_sources() if source.get("status") == "verified"]

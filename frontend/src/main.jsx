@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import L from "leaflet";
 import Plotly from "plotly.js-dist-min";
-import { getForecast, getTimeseries, getZones } from "./api";
+import { getForecast, getQuality, getSources, getTimeseries, getZones } from "./api";
 import "leaflet/dist/leaflet.css";
 import "./style.css";
 
@@ -12,42 +12,50 @@ L.Icon.Default.mergeOptions({
   shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
 });
 
-function App() {
-  const [zones, setZones] = useState([]);
-  const [zoneId, setZoneId] = useState("");
-  const [series, setSeries] = useState(null);
-  const [forecast, setForecast] = useState(null);
-  const [error, setError] = useState("");
-  const mapRef = useRef(null);
+const formatNumber = (value, digits = 2) => (value === null || value === undefined || Number.isNaN(Number(value)) ? "-" : Number(value).toFixed(digits));
+const latest = (rows = []) => rows.filter((row) => row.ndvi_anom !== null && row.ndvi_anom !== undefined).at(-1);
+
+function StatusPill({ children, tone = "neutral" }) { return <span className={`status-pill ${tone}`}>{children}</span>; }
+function MetricCard({ label, value, help, tone = "blue" }) { return <article className={`metric-card ${tone}`}><span className="metric-label">{label}</span><strong>{value}</strong><span className="metric-help">{help}</span></article>; }
+function EmptyState({ title, text }) { return <div className="empty-state"><span className="empty-icon">i</span><div><strong>{title}</strong><p>{text}</p></div></div>; }
+
+function ZoneMap({ zones, selectedId, onSelect }) {
+  const mapRef = useRef(null); const mapInstance = useRef(null);
+  useEffect(() => { if (!mapRef.current || mapInstance.current) return undefined; mapInstance.current = L.map(mapRef.current, { scrollWheelZoom: false }).setView([31.5, -7.5], 5); L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap contributors" }).addTo(mapInstance.current); return () => { mapInstance.current?.remove(); mapInstance.current = null; }; }, []);
+  useEffect(() => { if (!mapInstance.current) return; mapInstance.current.eachLayer((layer) => { if (layer instanceof L.Marker) mapInstance.current.removeLayer(layer); }); zones.filter((zone) => zone.latitude !== null && zone.longitude !== null).forEach((zone) => { const marker = L.marker([zone.latitude, zone.longitude]).addTo(mapInstance.current); marker.bindPopup(`<strong>${zone.name}</strong><br>${zone.role}`); marker.on("click", () => onSelect(zone.id)); if (zone.id === selectedId) marker.openPopup(); }); }, [zones, selectedId, onSelect]);
+  return <div className="map-shell"><div className="map" ref={mapRef} /><div className="map-caption"><span className="legend-dot" /> Zones noyau sélectionnables <span className="map-tip">Cliquez sur un marqueur pour explorer la zone</span></div></div>;
+}
+
+function TimeSeriesChart({ rows }) {
   const plotRef = useRef(null);
+  useEffect(() => { if (!plotRef.current || !rows?.length) return undefined; Plotly.react(plotRef.current, [{ x: rows.map((r) => r.date), y: rows.map((r) => r.ndvi_anom), type: "scatter", mode: "lines", name: "Anomalie NDVI", line: { color: "#198f8a", width: 3 }, fill: "tozeroy", fillcolor: "rgba(25,143,138,.10)" }, { x: rows.map((r) => r.date), y: rows.map((r) => r.spi3), type: "scatter", mode: "lines", name: "SPI3", yaxis: "y2", line: { color: "#e27a3f", width: 2, dash: "dot" } }], { autosize: true, height: 330, margin: { t: 20, r: 35, b: 48, l: 52 }, paper_bgcolor: "transparent", plot_bgcolor: "transparent", hovermode: "x unified", legend: { orientation: "h", y: 1.12 }, xaxis: { title: "Mois", gridcolor: "#edf1f4" }, yaxis: { title: "Anomalie NDVI", gridcolor: "#edf1f4", zerolinecolor: "#a9b6bd" }, yaxis2: { title: "SPI3", overlaying: "y", side: "right", showgrid: false } }, { responsive: true, displaylogo: false }); return () => { if (plotRef.current) Plotly.purge(plotRef.current); }; }, [rows]);
+  return <div className="chart" ref={plotRef} />;
+}
 
-  useEffect(() => {
-    getZones().then((items) => { setZones(items); setZoneId(items[0]?.id ?? ""); }).catch((e) => setError(e.message));
-  }, []);
-  useEffect(() => {
-    if (!zoneId) return;
-    Promise.all([getTimeseries(zoneId), getForecast(zoneId)]).then(([s, f]) => { setSeries(s); setForecast(f); }).catch((e) => setError(e.message));
-  }, [zoneId]);
-  useEffect(() => {
-    if (!mapRef.current || !zones.length) return;
-    const map = L.map(mapRef.current).setView([31.5, -7.5], 5);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(map);
-    zones.filter((zone) => zone.latitude !== null && zone.longitude !== null).forEach((zone) => L.marker([zone.latitude, zone.longitude]).addTo(map).bindPopup(zone.name));
-    return () => map.remove();
-  }, [zones]);
-  useEffect(() => {
-    if (!plotRef.current || !series) return;
-    Plotly.newPlot(plotRef.current, [{ x: series.rows.map((row) => row.date), y: series.rows.map((row) => row.ndvi_anom), type: "scatter", mode: "lines", name: "Anomalie NDVI" }], { title: "Anomalie NDVI mensuelle", xaxis: { title: "Date" }, yaxis: { title: "Anomalie" }, autosize: true });
-  }, [series]);
+function ForecastChart({ forecast }) {
+  const plotRef = useRef(null);
+  useEffect(() => { if (!plotRef.current || !forecast?.rows?.length) return undefined; const rows = forecast.rows.filter((r) => r.y_true !== null || r.y_pred !== null); Plotly.react(plotRef.current, [{ x: rows.map((r) => r.target_date), y: rows.map((r) => r.y_true), name: "Observé", type: "scatter", mode: "lines+markers", line: { color: "#173b63", width: 2 } }, { x: rows.map((r) => r.target_date), y: rows.map((r) => r.y_pred), name: `Modèle ${forecast.model || ""}`, type: "scatter", mode: "lines+markers", line: { color: "#e27a3f", width: 3 } }, { x: rows.map((r) => r.target_date), y: rows.map((r) => r.y_persistence), name: "Persistance", type: "scatter", mode: "lines", line: { color: "#8899a6", dash: "dot", width: 2 } }], { autosize: true, height: 320, margin: { t: 20, r: 24, b: 48, l: 52 }, paper_bgcolor: "transparent", plot_bgcolor: "transparent", hovermode: "x unified", legend: { orientation: "h", y: 1.12 }, xaxis: { title: "Date cible", gridcolor: "#edf1f4" }, yaxis: { title: forecast.scenario === "B" ? "SPI3 prévu" : "Anomalie NDVI", gridcolor: "#edf1f4" } }, { responsive: true, displaylogo: false }); return () => { if (plotRef.current) Plotly.purge(plotRef.current); }; }, [forecast]);
+  return <div className="chart" ref={plotRef} />;
+}
 
-  return <main>
-    <h1>Stress hydrique au Maroc</h1>
-    <p>Consultation des données Gold et des prévisions du Sprint 4.</p>
-    <label>Zone <select value={zoneId} onChange={(e) => setZoneId(e.target.value)}>{zones.map((z) => <option key={z.id} value={z.id}>{z.name}</option>)}</select></label>
-    {error && <p className="error">{error}</p>}
-    <section><h2>Carte des zones</h2><div className="map" ref={mapRef} /></section>
-    {series && <section><h2>Série temporelle</h2><p>{series.rows.length} observations Gold pour {series.zone_id}.</p><div className="plot" ref={plotRef} /><pre>{JSON.stringify(series.rows.slice(-3), null, 2)}</pre></section>}
-    {forecast && <section><h2>Prévision scénario A</h2><p>{forecast.rows.length} lignes de prévision.</p><pre>{JSON.stringify(forecast.rows.slice(-3), null, 2)}</pre></section>}
+function App() {
+  const [zones, setZones] = useState([]); const [zoneId, setZoneId] = useState(""); const [series, setSeries] = useState(null); const [forecast, setForecast] = useState(null); const [quality, setQuality] = useState(null); const [sources, setSources] = useState([]); const [scenario, setScenario] = useState("A"); const [tab, setTab] = useState("overview"); const [loading, setLoading] = useState(true); const [error, setError] = useState("");
+  const zone = zones.find((item) => item.id === zoneId); const last = latest(series?.rows); const stress = last?.ndvi_anom < -0.1 ? "Élevé" : last?.ndvi_anom < -0.03 ? "Vigilance" : "Normal"; const stressTone = stress === "Élevé" ? "red" : stress === "Vigilance" ? "orange" : "green";
+  const warningCount = quality?.report?.summary?.failed_warning ?? quality?.report?.failed_warning ?? 0; const criticalCount = quality?.report?.summary?.failed_critical ?? quality?.report?.failed_critical ?? 0;
+  const explanation = useMemo(() => { if (!last) return "Sélectionnez une zone pour lire son état hydrique."; if (stress === "Élevé") return "L'anomalie NDVI est négative : la végétation est en dessous de sa normale récente."; if (stress === "Vigilance") return "La végétation montre un léger écart à la normale. La zone mérite une surveillance."; return "La végétation est proche de sa normale sur la dernière observation disponible."; }, [last, stress]);
+  useEffect(() => { Promise.all([getZones(), getQuality(), getSources()]).then(([items, q, s]) => { setZones(items); setZoneId(items.find((item) => item.status === "noyau")?.id || items[0]?.id || ""); setQuality(q); setSources(s.sources || []); }).catch((e) => setError(`Impossible de charger les données : ${e.message}`)).finally(() => setLoading(false)); }, []);
+  useEffect(() => { if (!zoneId) return; setSeries(null); setForecast(null); setError(""); Promise.all([getTimeseries(zoneId), getForecast(zoneId, scenario)]).then(([s, f]) => { setSeries(s); setForecast(f); }).catch((e) => setError(`Les données de cette zone ne sont pas disponibles : ${e.message}`)); }, [zoneId, scenario]);
+  if (loading) return <main className="app-shell"><div className="loading-screen"><span className="loader" /><h1>Préparation du tableau de bord</h1><p>Chargement des données du projet...</p></div></main>;
+  return <main className="app-shell">
+    <header className="topbar"><div className="brand"><div className="brand-mark">S</div><div><span className="eyebrow">PLATEFORME D'ANALYSE</span><h1>Stress hydrique <em>au Maroc</em></h1></div></div><div className="top-status"><span className="online-dot" /> Données disponibles</div></header>
+    <nav className="tabs">{[["overview", "Vue générale"], ["forecast", "Prévisions"], ["quality", "Qualité des données"], ["sources", "Sources"]].map(([id, label]) => <button className={tab === id ? "active" : ""} onClick={() => setTab(id)} key={id}>{label}</button>)}</nav>
+    {error && <div className="alert error"><strong>Attention :</strong> {error}</div>}
+    <section className="hero"><div><span className="eyebrow accent">SUIVI CLIMATIQUE ET VÉGÉTATION</span><h2>Comprendre la situation hydrique<br /><span>en un coup d'œil.</span></h2><p>Les données météo et satellitaires sont transformées en indicateurs simples pour suivre la végétation et anticiper les signes de stress.</p></div><div className="zone-control"><label htmlFor="zone">Zone étudiée</label><select id="zone" value={zoneId} onChange={(e) => setZoneId(e.target.value)}>{zones.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select><span>{zone?.role || "Zone géographique"}</span></div></section>
+    {tab === "overview" && <><section className="metric-grid"><MetricCard label="État de la végétation" value={stress} help={explanation} tone={stressTone} /><MetricCard label="Dernière anomalie NDVI" value={formatNumber(last?.ndvi_anom, 3)} help="Écart de végétation par rapport à la normale" tone="teal" /><MetricCard label="Indice SPI3" value={formatNumber(last?.spi3, 2)} help="Pluie des 3 derniers mois : négatif = plus sec" tone="orange" /><MetricCard label="Observations Gold" value={series?.rows?.length || "-"} help="Mois disponibles pour cette zone" tone="blue" /></section><section className="insight-card"><div className="insight-icon">✦</div><div><strong>Lecture simplifiée</strong><p>{explanation} Le SPI3 est affiché en orange dans le graphique : plus il est négatif, plus la période a été sèche par rapport à la normale.</p></div></section><div className="content-grid"><section className="panel map-panel"><div className="panel-heading"><div><span className="eyebrow">GÉOGRAPHIE</span><h3>Où se situe la zone ?</h3></div><StatusPill tone="green">{zones.filter((item) => item.status === "noyau").length} zones noyau</StatusPill></div><ZoneMap zones={zones} selectedId={zoneId} onSelect={setZoneId} /></section><section className="panel"><div className="panel-heading"><div><span className="eyebrow">ÉVOLUTION</span><h3>Végétation et pluie</h3></div><span className="chart-hint">Survolez le graphique</span></div>{series ? <TimeSeriesChart rows={series.rows} /> : <EmptyState title="Chargement des séries" text="Les observations vont apparaître ici." />}<div className="legend-explain"><span><i className="line teal" /> Anomalie NDVI</span><span><i className="line orange" /> SPI3</span></div></section></div></>}
+    {tab === "forecast" && <section className="panel wide-panel"><div className="panel-heading"><div><span className="eyebrow">ANTICIPATION</span><h3>Que peut-il se passer le mois prochain ?</h3><p className="panel-subtitle">Le modèle compare sa prévision à la dernière tendance connue et à une référence simple.</p></div><div className="scenario-toggle"><button className={scenario === "A" ? "selected" : ""} onClick={() => setScenario("A")}>Végétation</button><button className={scenario === "B" ? "selected" : ""} onClick={() => setScenario("B")}>Sécheresse SPI3</button></div></div>{forecast ? <><div className="forecast-summary"><div><span className="metric-label">Modèle sélectionné</span><strong>{forecast.model || "Non renseigné"}</strong></div><div><span className="metric-label">RMSE du test</span><strong>{formatNumber(forecast.metrics?.rmse, 3)}</strong><small>plus bas = meilleur</small></div><div><span className="metric-label">Comparaison persistance</span><strong className={forecast.metrics?.skill_vs_persistence > 0 ? "positive" : "negative"}>{forecast.metrics ? `${forecast.metrics.skill_vs_persistence > 0 ? "+" : ""}${formatNumber(forecast.metrics.skill_vs_persistence, 2)}` : "-"}</strong><small>score positif = modèle meilleur</small></div></div><ForecastChart forecast={forecast} />{forecast.next_month && <div className="prediction-callout"><span className="prediction-icon">↗</span><div><strong>Prévision pour le mois suivant</strong><p>{forecast.scenario === "B" ? "SPI3 prévu" : "Anomalie NDVI prévue"} : <b>{formatNumber(forecast.next_month.y_pred, 3)}</b>. Cette valeur est une indication issue du modèle, pas une certitude.</p></div></div>}</> : <EmptyState title="Prévision indisponible" text="Aucun artefact de modèle n'est disponible pour cette zone et ce scénario." />}</section>}
+    {tab === "quality" && <section className="panel wide-panel"><div className="panel-heading"><div><span className="eyebrow">FIABILITÉ</span><h3>Peut-on faire confiance aux données ?</h3><p className="panel-subtitle">Les règles contrôlent les valeurs manquantes, les doublons et les incohérences.</p></div><StatusPill tone={criticalCount ? "red" : "green"}>{criticalCount ? `${criticalCount} critique(s)` : "Aucun échec critique"}</StatusPill></div><div className="quality-cards"><MetricCard label="Règles réussies" value={`${quality?.report?.summary?.passed ?? quality?.report?.passed ?? "-"} / ${quality?.report?.summary?.total ?? quality?.report?.total ?? "-"}`} help="Contrôles de qualité passés" tone="green" /><MetricCard label="Avertissements" value={warningCount} help="À surveiller, sans bloquer le pipeline" tone="orange" /></div><div className="quality-note">{warningCount ? "Quelques avertissements existent. Ils sont affichés pour interpréter les résultats avec prudence." : "Les contrôles disponibles ne signalent pas d'avertissement."}</div><details className="technical-details"><summary>Voir le rapport technique JSON</summary><pre>{JSON.stringify(quality?.report, null, 2)}</pre></details></section>}
+    {tab === "sources" && <section className="panel wide-panel"><div className="panel-heading"><div><span className="eyebrow">TRANSPARENCE</span><h3>D'où viennent les données ?</h3><p className="panel-subtitle">Les sources utilisées par le pipeline sont listées ici avec leur statut.</p></div></div><div className="source-list">{sources.map((source) => <article className="source-card" key={source.id}><div className="source-badge">{source.name?.slice(0, 1) || "S"}</div><div><strong>{source.name}</strong><p>{source.license || "Licence non précisée"}</p><a href={source.url} target="_blank" rel="noreferrer">Consulter la source ↗</a></div><StatusPill tone={source.status === "verified" ? "green" : "neutral"}>{source.status}</StatusPill></article>)}</div></section>}
+    <footer className="footer"><span>Projet PFA · Stress hydrique au Maroc</span><span>Données transformées en informations compréhensibles</span></footer>
   </main>;
 }
 

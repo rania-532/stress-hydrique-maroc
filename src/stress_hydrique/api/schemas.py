@@ -24,6 +24,10 @@ class ZoneResponse(BaseModel):
 class DataResponse(BaseModel):
     zone_id: str
     rows: list[dict[str, Any]]
+    scenario: str | None = None
+    model: str | None = None
+    metrics: dict[str, Any] | None = None
+    next_month: dict[str, Any] | None = None
 
 
 class QualityResponse(BaseModel):

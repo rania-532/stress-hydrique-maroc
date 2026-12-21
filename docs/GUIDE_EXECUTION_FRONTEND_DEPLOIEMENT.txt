@@ -1,0 +1,225 @@
+GUIDE D'EXECUTION - PHASE FINALE FRONTEND ET DEPLOIEMENT
+==========================================================
+
+Projet : Stress hydrique au Maroc
+Partie : Frontend, integration API et deploiement Docker
+
+1. OBJECTIF
+-----------
+
+Cette phase permet de presenter les resultats des sprints precedents dans une
+interface web interactive et comprehensible :
+
+- carte des zones et selection d'une zone ;
+- evolution du NDVI, de l'anomalie NDVI et du SPI3 ;
+- comparaison des scenarios de prevision A et B ;
+- affichage du meilleur modele et de ses metriques ;
+- rapport de qualite des donnees ;
+- presentation des sources utilisees ;
+- lancement de l'application avec Docker Compose.
+
+2. PREREQUIS
+------------
+
+Logiciels necessaires :
+
+- Docker Desktop demarre avec le moteur Linux actif ;
+- Git ;
+- WSL/Ubuntu pour executer le smoke test shell ;
+- Node.js et npm uniquement pour les tests locaux du frontend.
+
+Le projet doit se trouver ici :
+
+C:\Users\joy\Desktop\stress-hydrique-maroc
+
+3. TESTS LOCAUX DU FRONTEND
+---------------------------
+
+Terminal : PowerShell
+Repertoire : C:\Users\joy\Desktop\stress-hydrique-maroc\frontend
+
+Installer les dependances :
+
+npm install
+
+Executer les tests frontend :
+
+npm test -- --run
+
+Resultat attendu : les tests Vitest sont reussis.
+
+Construire le frontend pour la production :
+
+npm run build
+
+Resultat attendu : le dossier frontend/dist est genere et la commande se
+termine par le message de build reussi. L'avertissement eventuel sur la taille
+du fichier JavaScript n'empeche pas la compilation.
+
+4. DEMARRAGE DE L'APPLICATION AVEC DOCKER
+-----------------------------------------
+
+Terminal : PowerShell
+Repertoire : C:\Users\joy\Desktop\stress-hydrique-maroc
+
+Verifier la configuration Docker Compose :
+
+docker compose config --quiet
+
+Resultat attendu : aucune erreur n'est affichee.
+
+Construire et demarrer l'API et le frontend :
+
+docker compose up --build -d
+
+Verifier l'etat des conteneurs :
+
+docker compose ps
+
+Resultat attendu :
+
+- le service api est Up et healthy ;
+- le service web est Up ;
+- le port http://localhost:8080 est publie.
+
+5. VERIFICATION AUTOMATIQUE DU DEPLOIEMENT
+------------------------------------------
+
+Terminal : WSL/Ubuntu
+Repertoire : /mnt/c/Users/joy/Desktop/stress-hydrique-maroc
+
+Se placer dans le projet :
+
+cd /mnt/c/Users/joy/Desktop/stress-hydrique-maroc
+
+Executer le smoke test :
+
+bash scripts/smoke_test.sh
+
+Le test verifie automatiquement :
+
+- la page web principale ;
+- la sante de l'API ;
+- la liste des zones ;
+- les donnees temporelles de la zone souss_massa ;
+- les previsions du scenario A ;
+- le rapport de qualite ;
+- le retour 404 pour une zone inconnue.
+
+Resultat attendu :
+
+smoke_test: OK
+
+6. OUVERTURE DE L'APPLICATION
+-----------------------------
+
+Dans un navigateur, ouvrir :
+
+http://localhost:8080
+
+L'application affiche le tableau de bord du stress hydrique.
+
+7. SCENARIO DE DEMONSTRATION
+----------------------------
+
+Etape 1 - Vue d'ensemble
+
+- Ouvrir l'application.
+- Choisir une zone dans la liste, par exemple Souss-Massa.
+- Montrer la carte et le marqueur de la zone.
+- Expliquer les cartes indicateurs : etat de la vegetation, anomalie NDVI,
+  SPI3 et nombre d'observations Gold.
+- Lire le graphique temporel pour expliquer l'evolution du stress hydrique.
+
+Etape 2 - Previsions
+
+- Cliquer sur l'onglet Previsions.
+- Choisir le scenario A.
+- Montrer le nom du meilleur modele, le RMSE et le score par rapport a la
+  persistance.
+- Montrer la prevision du mois suivant.
+- Basculer vers le scenario B et expliquer que ce scenario utilise une autre
+  configuration de donnees.
+
+Etape 3 - Qualite des donnees
+
+- Cliquer sur l'onglet Qualite.
+- Montrer le nombre de regles executees.
+- Distinguer les erreurs critiques des avertissements.
+- Ouvrir les details techniques pour montrer les regles controlees.
+
+Etape 4 - Sources
+
+- Cliquer sur l'onglet Sources.
+- Expliquer le role de MODIS, NASA POWER, Open-Meteo et des stations de pluie.
+
+8. VERIFICATIONS MANUELLES
+--------------------------
+
+[ ] Docker Desktop est demarre.
+[ ] docker compose config --quiet ne retourne aucune erreur.
+[ ] Les conteneurs api et web sont actifs.
+[ ] L'API est healthy dans docker compose ps.
+[ ] http://localhost:8080 est accessible.
+[ ] La carte affiche les zones.
+[ ] Le changement de zone actualise les graphiques.
+[ ] Les scenarios A et B sont selectionnables.
+[ ] Les metriques du modele sont visibles.
+[ ] Le rapport de qualite est visible.
+[ ] Les sources sont visibles.
+[ ] bash scripts/smoke_test.sh retourne smoke_test: OK.
+
+9. DEPANNAGE
+------------
+
+Probleme : docker compose ne trouve pas le moteur Docker.
+
+Solution : demarrer Docker Desktop, attendre que le moteur Linux soit pret,
+puis relancer docker compose up --build -d.
+
+Probleme : le port 8080 est deja utilise.
+
+Solution : identifier le programme qui utilise le port, le fermer, puis
+relancer Docker Compose. Ne pas modifier le port sans mettre a jour l'URL de
+demonstration.
+
+Probleme : le frontend s'affiche mais les donnees ne chargent pas.
+
+Solution : executer docker compose ps, verifier que le service api est healthy,
+puis consulter les logs :
+
+docker compose logs api
+
+Probleme : le smoke test echoue.
+
+Solution : verifier d'abord que http://localhost:8080 est ouvert, puis
+consulter les logs :
+
+docker compose logs --tail=100 api web
+
+10. ARRET DE L'APPLICATION
+--------------------------
+
+Terminal : PowerShell
+Repertoire : C:\Users\joy\Desktop\stress-hydrique-maroc
+
+docker compose down
+
+Cette commande arrete les conteneurs. Elle ne supprime pas le code source ni
+les donnees du projet.
+
+11. LIVRABLES DE LA PHASE
+-------------------------
+
+- frontend/src/main.jsx : logique et structure du tableau de bord ;
+- frontend/src/style.css : design responsive et composants visuels ;
+- frontend/src/api.js : appels vers l'API ;
+- frontend/src/api.test.js : tests du client frontend ;
+- frontend/package-lock.json : dependances frontend verrouillees ;
+- src/stress_hydrique/api/main.py : routes API ;
+- src/stress_hydrique/api/store.py : lecture des artefacts Gold et metriques ;
+- scripts/smoke_test.sh : validation automatique du deploiement ;
+- docker-compose.yml : orchestration des services API et web ;
+- PROJECT_STATUS.md : suivi de l'etat du projet.
+
+FIN DU GUIDE

@@ -1,0 +1,336 @@
+PROJECT_STATUS.md:1: trailing whitespace.
+[32m+[m[32m# État du projet[m[41m[m
+PROJECT_STATUS.md:2: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:3: trailing whitespace.
+[32m+[m[32m## Sprint 1[m[41m[m
+PROJECT_STATUS.md:4: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:5: trailing whitespace.
+[32m+[m[32mStatut global : **TERMINÉ ET TESTÉ**.[m[41m[m
+PROJECT_STATUS.md:6: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:7: trailing whitespace.
+[32m+[m[32m### Réalisé[m[41m[m
+PROJECT_STATUS.md:8: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:9: trailing whitespace.
+[32m+[m[32m- Socle du dépôt, dépendances et outils d'équipe déjà présents.[m[41m[m
+PROJECT_STATUS.md:10: trailing whitespace.
+[32m+[m[32m- Configuration des zones et sources restaurée et chargeable.[m[41m[m
+PROJECT_STATUS.md:11: trailing whitespace.
+[32m+[m[32m- Parseurs météo, pluviomètres et MODIS existants.[m[41m[m
+PROJECT_STATUS.md:12: trailing whitespace.
+[32m+[m[32m- Clients NASA POWER et Open-Meteo existants.[m[41m[m
+PROJECT_STATUS.md:13: trailing whitespace.
+[32m+[m[32m- Client AppEEARS asynchrone ajouté avec tests hors ligne.[m[41m[m
+PROJECT_STATUS.md:14: trailing whitespace.
+[32m+[m[32m- Client CKAN data.gov.ma ajouté avec tests hors ligne.[m[41m[m
+PROJECT_STATUS.md:15: trailing whitespace.
+[32m+[m[32m- Parseur agricole ajouté.[m[41m[m
+PROJECT_STATUS.md:16: trailing whitespace.
+[32m+[m[32m- Workflow GitHub Actions ajouté.[m[41m[m
+PROJECT_STATUS.md:17: trailing whitespace.
+[32m+[m[32m- ADR-0002 et ADR-0003 ajoutées.[m[41m[m
+PROJECT_STATUS.md:18: trailing whitespace.
+[32m+[m[32m- Guide d'exécution du Sprint 1 ajouté.[m[41m[m
+PROJECT_STATUS.md:19: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:20: trailing whitespace.
+[32m+[m[32m### Tests exécutés[m[41m[m
+PROJECT_STATUS.md:21: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:22: trailing whitespace.
+[32m+[m[32mCommande : `python -m pytest tests`, avec `TEMP` et `TMP` redirigés vers un répertoire accessible.[m[41m[m
+PROJECT_STATUS.md:23: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:24: trailing whitespace.
+[32m+[m[32mRésultat réel : **31 passed, 3 skipped**.[m[41m[m
+PROJECT_STATUS.md:25: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:26: trailing whitespace.
+[32m+[m[32mLes trois tests ignorés correspondent aux fixtures agricoles absentes :[m[41m[m
+PROJECT_STATUS.md:27: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:28: trailing whitespace.
+[32m+[m[32m- `20230714-production-vegetale-2010-2022.xlsx`[m[41m[m
+PROJECT_STATUS.md:29: trailing whitespace.
+[32m+[m[32m- `indicateurs-sectoriels-agriculture-peche.xlsx`[m[41m[m
+PROJECT_STATUS.md:30: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:31: trailing whitespace.
+[32m+[m[32mRuff a signalé deux lignes longues dans les nouveaux fichiers, corrigées. Le contrôle de formatage[m[41m[m
+PROJECT_STATUS.md:32: trailing whitespace.
+[32m+[m[32mglobal reste non validé car plusieurs fichiers historiques du dépôt sont déjà signalés comme non[m[41m[m
+PROJECT_STATUS.md:33: trailing whitespace.
+[32m+[m[32mformatés.[m[41m[m
+PROJECT_STATUS.md:34: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:35: trailing whitespace.
+[32m+[m[32m### Fichiers créés ou modifiés[m[41m[m
+PROJECT_STATUS.md:36: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:37: trailing whitespace.
+[32m+[m[32m- `config/sources.yaml` : correction ciblée de la modification non commitée existante.[m[41m[m
+PROJECT_STATUS.md:38: trailing whitespace.
+[32m+[m[32m- `src/stress_hydrique/ingestion/appeears.py`[m[41m[m
+PROJECT_STATUS.md:39: trailing whitespace.
+[32m+[m[32m- `src/stress_hydrique/ingestion/datagouv.py`[m[41m[m
+PROJECT_STATUS.md:40: trailing whitespace.
+[32m+[m[32m- `src/stress_hydrique/parsers/production.py`[m[41m[m
+PROJECT_STATUS.md:41: trailing whitespace.
+[32m+[m[32m- `tests/test_ingestion_appeears.py`[m[41m[m
+PROJECT_STATUS.md:42: trailing whitespace.
+[32m+[m[32m- `tests/test_ingestion_datagouv.py`[m[41m[m
+PROJECT_STATUS.md:43: trailing whitespace.
+[32m+[m[32m- `tests/test_parsers_agri.py`[m[41m[m
+PROJECT_STATUS.md:44: trailing whitespace.
+[32m+[m[32m- `.github/workflows/ci.yml`[m[41m[m
+PROJECT_STATUS.md:45: trailing whitespace.
+[32m+[m[32m- `docs/adr/0002-scenario-a-avec-secours-b.md`[m[41m[m
+PROJECT_STATUS.md:46: trailing whitespace.
+[32m+[m[32m- `docs/adr/0003-plateforme-et-deploiement.md`[m[41m[m
+PROJECT_STATUS.md:47: trailing whitespace.
+[32m+[m[32m- `GUIDE_EXECUTION_SPRINT_1.md`[m[41m[m
+PROJECT_STATUS.md:48: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:49: trailing whitespace.
+[32m+[m[32m### Problèmes connus[m[41m[m
+PROJECT_STATUS.md:50: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:51: trailing whitespace.
+[32m+[m[32m- Les deux fixtures agricoles manquent et empêchent la validation réelle de S1-10.[m[41m[m
+PROJECT_STATUS.md:52: trailing whitespace.
+[32m+[m[32m- Le test réseau AppEEARS n'a pas été exécuté.[m[41m[m
+PROJECT_STATUS.md:53: trailing whitespace.
+[32m+[m[32m- L'adresse CKAN D9 n'a pas été confirmée par un appel réel.[m[41m[m
+PROJECT_STATUS.md:54: trailing whitespace.
+[32m+[m[32m- Les trois tests Databricks et le lignage Unity Catalog restent à réaliser.[m[41m[m
+PROJECT_STATUS.md:55: trailing whitespace.
+[32m+[m[32m- L'ADR-0002 contient encore les signatures à compléter.[m[41m[m
+PROJECT_STATUS.md:56: trailing whitespace.
+[32m+[m[32m- Le dépôt contient des modifications utilisateur non commitées et des fichiers non suivis liés à[m[41m[m
+PROJECT_STATUS.md:57: trailing whitespace.
+[32m+[m[32m  MODIS ; ils ont été conservés.[m[41m[m
+PROJECT_STATUS.md:58: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:59: trailing whitespace.
+[32m+[m[32m### Suite nécessaire[m[41m[m
+PROJECT_STATUS.md:60: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:61: trailing whitespace.
+[32m+[m[32m1. Ajouter les deux fichiers agricoles officiels dans `tests/fixtures/`.[m[41m[m
+PROJECT_STATUS.md:62: trailing whitespace.
+[32m+[m[32m2. Exécuter et valider S1-10.[m[41m[m
+PROJECT_STATUS.md:63: trailing whitespace.
+[32m+[m[32m3. Réaliser les vérifications manuelles AppEEARS, CKAN et Databricks.[m[41m[m
+PROJECT_STATUS.md:64: trailing whitespace.
+[32m+[m[32m4. Compléter les ADR avec les résultats et les signatures.[m[41m[m
+PROJECT_STATUS.md:65: trailing whitespace.
+[32m+[m[32m5. Rejouer la suite complète et vérifier la CI GitHub.[m[41m[m
+PROJECT_STATUS.md:66: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:67: trailing whitespace.
+[32m+[m[32m## Sprint 2[m[41m[m
+PROJECT_STATUS.md:68: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:69: trailing whitespace.
+[32m+[m[32mStatut global : **PARTIELLEMENT TERMINÉ**.[m[41m[m
+PROJECT_STATUS.md:70: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:71: trailing whitespace.
+[32m+[m[32m### Réalisé[m[41m[m
+PROJECT_STATUS.md:72: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:73: trailing whitespace.
+[32m+[m[32m- S2-01 : zone brute, sidecars de provenance, SHA-256 et départ incrémental.[m[41m[m
+PROJECT_STATUS.md:74: trailing whitespace.
+[32m+[m[32m- S2-02 : CLI `python -m stress_hydrique` et aide des commandes du pipeline.[m[41m[m
+PROJECT_STATUS.md:75: trailing whitespace.
+[32m+[m[32m- S2-03 : DAG Airflow mensuel ajouté et syntaxiquement valide.[m[41m[m
+PROJECT_STATUS.md:76: trailing whitespace.
+[32m+[m[32m- S2-04 : staging hors ligne des fixtures disponibles.[m[41m[m
+PROJECT_STATUS.md:77: trailing whitespace.
+[32m+[m[32m- S2-05 : couche silver météo, MODIS, stations et agriculture avec quarantaine.[m[41m[m
+PROJECT_STATUS.md:78: trailing whitespace.
+[32m+[m[32m- S2-06 : dictionnaire de données.[m[41m[m
+PROJECT_STATUS.md:79: trailing whitespace.
+[32m+[m[32m- S2-07 : ADR de l'architecture en trois couches.[m[41m[m
+PROJECT_STATUS.md:80: trailing whitespace.
+[32m+[m[32m- Guide d'exécution du Sprint 2 ajouté.[m[41m[m
+PROJECT_STATUS.md:81: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:82: trailing whitespace.
+[32m+[m[32m### Tests exécutés[m[41m[m
+PROJECT_STATUS.md:83: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:84: trailing whitespace.
+[32m+[m[32m- Ruff sur `src` et `tests` : réussi.[m[41m[m
+PROJECT_STATUS.md:85: trailing whitespace.
+[32m+[m[32m- Aide CLI : réussie.[m[41m[m
+PROJECT_STATUS.md:86: trailing whitespace.
+[32m+[m[32m- Syntaxe du DAG compilée en mémoire : réussie.[m[41m[m
+PROJECT_STATUS.md:87: trailing whitespace.
+[32m+[m[32m- Suite pytest : **37 passed, 3 skipped, 1 warning**.[m[41m[m
+PROJECT_STATUS.md:88: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:89: trailing whitespace.
+[32m+[m[32mLes trois tests ignorés restent ceux des fixtures agricoles absentes du Sprint 1.[m[41m[m
+PROJECT_STATUS.md:90: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:91: trailing whitespace.
+[32m+[m[32m### Fichiers créés ou modifiés[m[41m[m
+PROJECT_STATUS.md:92: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:93: trailing whitespace.
+[32m+[m[32m- `src/stress_hydrique/ingestion/bronze.py`[m[41m[m
+PROJECT_STATUS.md:94: trailing whitespace.
+[32m+[m[32m- `src/stress_hydrique/cli.py`[m[41m[m
+PROJECT_STATUS.md:95: trailing whitespace.
+[32m+[m[32m- `src/stress_hydrique/__main__.py`[m[41m[m
+PROJECT_STATUS.md:96: trailing whitespace.
+[32m+[m[32m- `src/stress_hydrique/demo.py`[m[41m[m
+PROJECT_STATUS.md:97: trailing whitespace.
+[32m+[m[32m- `src/stress_hydrique/transform/__init__.py`[m[41m[m
+PROJECT_STATUS.md:98: trailing whitespace.
+[32m+[m[32m- `src/stress_hydrique/transform/silver.py`[m[41m[m
+PROJECT_STATUS.md:99: trailing whitespace.
+[32m+[m[32m- `orchestration/airflow/dags/stress_hydrique_dag.py`[m[41m[m
+PROJECT_STATUS.md:100: trailing whitespace.
+[32m+[m[32m- `tests/test_bronze.py`[m[41m[m
+PROJECT_STATUS.md:101: trailing whitespace.
+[32m+[m[32m- `tests/test_cli.py`[m[41m[m
+PROJECT_STATUS.md:102: trailing whitespace.
+[32m+[m[32m- `tests/test_demo.py`[m[41m[m
+PROJECT_STATUS.md:103: trailing whitespace.
+[32m+[m[32m- `docs/data_dictionary.md`[m[41m[m
+PROJECT_STATUS.md:104: trailing whitespace.
+[32m+[m[32m- `docs/adr/0001-architecture-en-couches.md`[m[41m[m
+PROJECT_STATUS.md:105: trailing whitespace.
+[32m+[m[32m- `GUIDE_EXECUTION_SPRINT_2.md`[m[41m[m
+PROJECT_STATUS.md:106: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:107: trailing whitespace.
+[32m+[m[32m### Problèmes connus[m[41m[m
+PROJECT_STATUS.md:108: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:109: trailing whitespace.
+[32m+[m[32m- Airflow n'est pas installé et le DAG n'a pas été chargé dans une interface Airflow.[m[41m[m
+PROJECT_STATUS.md:110: trailing whitespace.
+[32m+[m[32m- Les données agricoles officielles manquent encore ; les tests silver agricoles n'ont donc pas été[m[41m[m
+PROJECT_STATUS.md:111: trailing whitespace.
+[32m+[m[32m  ajoutés comme validation réussie.[m[41m[m
+PROJECT_STATUS.md:112: trailing whitespace.
+[32m+[m[32m- Les commandes `build-gold`, `train`, `drift` et `serve` sont exposées dans la CLI mais leur logique[m[41m[m
+PROJECT_STATUS.md:113: trailing whitespace.
+[32m+[m[32m  appartient aux sprints suivants.[m[41m[m
+PROJECT_STATUS.md:114: trailing whitespace.
+[32m+[m[32m- Les fichiers non suivis existants liés à MODIS et le fichier au nom corrompu sont conservés sans être[m[41m[m
+PROJECT_STATUS.md:115: trailing whitespace.
+[32m+[m[32m  intégrés au Sprint 2.[m[41m[m
+PROJECT_STATUS.md:116: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:117: trailing whitespace.
+[32m+[m[32m## Sprint 3[m[41m[m
+PROJECT_STATUS.md:118: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:119: trailing whitespace.
+[32m+[m[32mStatut global : **PARTIELLEMENT TERMINÉ**.[m[41m[m
+PROJECT_STATUS.md:120: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:121: trailing whitespace.
+[32m+[m[32m### Réalisé[m[41m[m
+PROJECT_STATUS.md:122: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:123: trailing whitespace.
+[32m+[m[32m- S3-01 : règles automatiques de qualité pour météo, MODIS, pluviomètres et rendements.[m[41m[m
+PROJECT_STATUS.md:124: trailing whitespace.
+[32m+[m[32m- S3-02 : rapports `reports/quality_report.json` et `reports/quality_report.md`.[m[41m[m
+PROJECT_STATUS.md:125: trailing whitespace.
+[32m+[m[32m- S3-03 : comparaison des pluies des stations avec les sources météo.[m[41m[m
+PROJECT_STATUS.md:126: trailing whitespace.
+[32m+[m[32m- S3-04 : indice SPI avec période de référence paramétrable.[m[41m[m
+PROJECT_STATUS.md:127: trailing whitespace.
+[32m+[m[32m- S3-05 : jeux Gold mensuels par zone, scénarios A et B, séparation temporelle et tests anti-fuite.[m[41m[m
+PROJECT_STATUS.md:128: trailing whitespace.
+[32m+[m[32m- S3-06 : tests du pipeline Silver → qualité → Gold et arrêt sur échec critique.[m[41m[m
+PROJECT_STATUS.md:129: trailing whitespace.
+[32m+[m[32m- S3-07 : document de gouvernance, lignage, licences et quarantaine.[m[41m[m
+PROJECT_STATUS.md:130: trailing whitespace.
+[32m+[m[32m- S3-08 : collecte des cinq zones noyau jusqu'en 2026 documentée, avec volumes et incident AppEEARS consignés.[m[41m[m
+PROJECT_STATUS.md:131: trailing whitespace.
+[32m+[m[32m- Guide `GUIDE_EXECUTION_SPRINT_3.md` ajouté.[m[41m[m
+PROJECT_STATUS.md:132: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:133: trailing whitespace.
+[32m+[m[32m### Tests exécutés[m[41m[m
+PROJECT_STATUS.md:134: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:135: trailing whitespace.
+[32m+[m[32m- Suite complète pytest : aucun échec ; 3 tests ignorés pour les deux fixtures agricoles officielles absentes.[m[41m[m
+PROJECT_STATUS.md:136: trailing whitespace.
+[32m+[m[32m- Tests qualité, biais, SPI, Gold et pipeline : réussis.[m[41m[m
+PROJECT_STATUS.md:137: trailing whitespace.
+[32m+[m[32m- Ruff : `All checks passed!`.[m[41m[m
+PROJECT_STATUS.md:138: trailing whitespace.
+[32m+[m[32m- Formatage Ruff : `46 files already formatted`.[m[41m[m
+PROJECT_STATUS.md:139: trailing whitespace.
+[32m+[m[32m- Qualité réelle : 65 règles, 62 réussies, 0 échec critique et 3 avertissements documentés.[m[41m[m
+PROJECT_STATUS.md:140: trailing whitespace.
+[32m+[m[32m- Gold réel : cinq zones noyau produites, entre 316 et 317 lignes par zone.[m[41m[m
+PROJECT_STATUS.md:141: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:142: trailing whitespace.
+[32m+[m[32m### Avertissements connus[m[41m[m
+PROJECT_STATUS.md:143: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:144: trailing whitespace.
+[32m+[m[32m- `water_flag_share` dépasse le seuil pour le point `souss3`.[m[41m[m
+PROJECT_STATUS.md:145: trailing whitespace.
+[32m+[m[32m- L'année hydrologique 2011 d'Aït Melloul est incomplète.[m[41m[m
+PROJECT_STATUS.md:146: trailing whitespace.
+[32m+[m[32m- Trois stations n'ont pas de coordonnées et sont rattachées par hypothèse.[m[41m[m
+PROJECT_STATUS.md:147: trailing whitespace.
+[32m+[m[32m- Les tests agricoles restent ignorés tant que les deux fichiers officiels manquants ne sont pas ajoutés ; cela ne bloque pas les règles applicables aux données disponibles.[m[41m[m
+PROJECT_STATUS.md:148: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:149: trailing whitespace.
+[32m+[m[32m### Fichiers créés ou modifiés[m[41m[m
+PROJECT_STATUS.md:150: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:151: trailing whitespace.
+[32m+[m[32m- `src/stress_hydrique/quality/`[m[41m[m
+PROJECT_STATUS.md:152: trailing whitespace.
+[32m+[m[32m- `src/stress_hydrique/quality/bias.py`[m[41m[m
+PROJECT_STATUS.md:153: trailing whitespace.
+[32m+[m[32m- `src/stress_hydrique/indices/`[m[41m[m
+PROJECT_STATUS.md:154: trailing whitespace.
+[32m+[m[32m- `src/stress_hydrique/transform/gold.py`[m[41m[m
+PROJECT_STATUS.md:155: trailing whitespace.
+[32m+[m[32m- `src/stress_hydrique/cli.py`[m[41m[m
+PROJECT_STATUS.md:156: trailing whitespace.
+[32m+[m[32m- `tests/test_quality_rules.py`[m[41m[m
+PROJECT_STATUS.md:157: trailing whitespace.
+[32m+[m[32m- `tests/test_quality_report.py`[m[41m[m
+PROJECT_STATUS.md:158: trailing whitespace.
+[32m+[m[32m- `tests/test_bias.py`[m[41m[m
+PROJECT_STATUS.md:159: trailing whitespace.
+[32m+[m[32m- `tests/test_spi.py`[m[41m[m
+PROJECT_STATUS.md:160: trailing whitespace.
+[32m+[m[32m- `tests/test_gold.py`[m[41m[m
+PROJECT_STATUS.md:161: trailing whitespace.
+[32m+[m[32m- `tests/test_cli_pipeline.py`[m[41m[m
+PROJECT_STATUS.md:162: trailing whitespace.
+[32m+[m[32m- `docs/governance.md`[m[41m[m
+PROJECT_STATUS.md:163: trailing whitespace.
+[32m+[m[32m- `docs/collecte.md`[m[41m[m
+PROJECT_STATUS.md:164: trailing whitespace.
+[32m+[m[32m- `GUIDE_EXECUTION_SPRINT_3.md`[m[41m[m
+PROJECT_STATUS.md:165: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:166: trailing whitespace.
+[32m+[m[32m### Suite nécessaire[m[41m[m
+PROJECT_STATUS.md:167: trailing whitespace.
+[32m+[m[41m[m
+PROJECT_STATUS.md:168: trailing whitespace.
+[32m+[m[32mLe Sprint 4 pourra commencer après commit et push de ces changements. Les fichiers MODIS non suivis existants restent hors périmètre et ne doivent pas être ajoutés sans vérification.[m[41m[m

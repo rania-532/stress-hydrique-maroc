@@ -205,3 +205,49 @@ Statut global : **PARTIELLEMENT TERMINÉ**.
 - Installer Node.js/npm pour exécuter réellement `npm install` et `npm run build`.
 - Démarrer Docker Desktop puis exécuter `docker compose up --build -d` et `scripts/smoke_test.sh`.
 - Revoir les alertes de dérive avec l'équipe avant toute action de réentraînement.
+
+## Phase finale — Frontend et déploiement
+
+Statut global : **PARTIELLEMENT TERMINÉ — code et build validés, smoke test Docker à exécuter avec Docker Desktop démarré**.
+
+### Réalisé
+
+- Tableau de bord React/Vite réorganisé pour présenter les résultats à un public non spécialiste.
+- Carte interactive des cinq zones noyau avec sélection d'une zone.
+- Onglet Vue d'ensemble avec explications en langage simple, indicateurs NDVI/SPI et chronologie.
+- Onglet Prévisions avec choix du scénario A/B, modèle retenu, RMSE, comparaison à la persistance et prochaine prévision.
+- Onglet Qualité avec synthèse des règles, distinction entre erreurs critiques et avertissements, et détails techniques consultables.
+- Onglet Sources avec les sources de données et leur rôle dans le pipeline.
+- Client frontend complété pour les routes zones, séries temporelles, prévisions, qualité et sources.
+- Contrat API enrichi avec le scénario, le modèle, les métriques de test et la prévision du mois suivant.
+- Tests Vitest ajoutés pour les routes API frontend et les erreurs HTTP.
+- Smoke test étendu à la page web, aux routes API principales et au contrôle 404.
+
+### Validation réelle
+
+- `npm test -- --run` : **1 fichier, 2 tests réussis**.
+- `npm run build` : **réussi** avec Vite ; avertissement non bloquant sur la taille du bundle JavaScript.
+- `pytest tests -q --basetemp ...` : **résultat réussi, 3 tests ignorés** pour les fixtures agricoles absentes déjà documentées.
+- Ruff sur `src` et `tests` : **All checks passed!**
+- `docker compose config --quiet` : configuration valide.
+- `docker compose up --build -d` et `scripts/smoke_test.sh` : non exécutés jusqu'au bout, car Docker Desktop n'était pas démarré dans l'environnement de validation.
+
+### Fichiers créés ou modifiés
+
+- `src/stress_hydrique/api/schemas.py`
+- `src/stress_hydrique/api/store.py`
+- `src/stress_hydrique/api/main.py`
+- `frontend/src/main.jsx`
+- `frontend/src/style.css`
+- `frontend/src/api.js`
+- `frontend/src/api.test.js`
+- `frontend/package-lock.json`
+- `scripts/smoke_test.sh`
+
+### Suite nécessaire pour la démonstration
+
+1. Démarrer Docker Desktop.
+2. Depuis la racine du dépôt, exécuter `docker compose up --build -d`.
+3. Vérifier `docker compose ps` et l'état `healthy` de l'API.
+4. Exécuter `sh scripts/smoke_test.sh` ou `bash scripts/smoke_test.sh` selon le terminal disponible.
+5. Ouvrir `http://localhost:8080` et démontrer les quatre onglets du tableau de bord.

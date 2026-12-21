@@ -39,10 +39,10 @@ def zone_timeseries(zone_id: str) -> dict:
 def zone_forecast(zone_id: str, scenario: str = Query("A", pattern="^[AB]$")) -> dict:
     _check_zone(zone_id)
     try:
-        rows = store.forecast(zone_id, scenario)
+        result = store.forecast(zone_id, scenario)
     except FileNotFoundError:
         raise HTTPException(status_code=404, detail="Prévision indisponible") from None
-    return {"zone_id": zone_id, "rows": rows}
+    return {"zone_id": zone_id, **result}
 
 
 @app.get("/api/quality", response_model=QualityResponse)
