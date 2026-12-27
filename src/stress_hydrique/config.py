@@ -7,6 +7,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
+from dotenv import load_dotenv
+
+
+def load_environment() -> None:
+    """Charge le fichier `.env` pour les commandes locales, sans modifier les imports."""
+    load_dotenv()
 
 
 def project_root() -> Path:

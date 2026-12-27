@@ -23,12 +23,11 @@ def test_health_and_zones():
     }
 
 
-def test_sources_only_verified():
+def test_sources_expose_registry_and_pipeline_status():
     response = client.get("/api/sources")
     assert response.status_code == 200
     sources = response.json()["sources"]
     assert sources
-    assert all(source["status"] == "verified" for source in sources)
     assert {source["id"] for source in sources} == {
         "nasa_power",
         "open_meteo_era5",
@@ -36,7 +35,16 @@ def test_sources_only_verified():
         "datagouv_rain_stations",
         "datagouv_production_vegetale",
         "datagouv_indicateurs",
+        "datagouv_dams_tensift",
+        "chirps_v3",
+        "faostat",
     }
+    assert all(source["pipeline_status"] for source in sources)
+    assert (
+        next(source for source in sources if source["id"] == "open_meteo_era5")["pipeline_status"]
+        == "active_current"
+    )
+    assert next(source for source in sources if source["id"] == "chirps_v3")["pipeline_status"] == "to_test"
 
 
 def test_unknown_zone_is_404():

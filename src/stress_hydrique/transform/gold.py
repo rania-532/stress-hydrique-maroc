@@ -75,7 +75,8 @@ def build_zone_dataset(
     data["target_date"] = data.index + pd.offsets.MonthBegin(1)
     data["split"] = assign_split(hydro_year_of(pd.DatetimeIndex(data["target_date"])), periods)
     complete = data[FEATURES].notna().all(axis=1)
-    data.loc[complete & data[TARGET].isna() & (data.index == data.index.max()), "split"] = "future"
+    last_complete = data.index[complete].max()
+    data.loc[complete & data[TARGET].isna() & (data.index == last_complete), "split"] = "future"
     data = data[complete].copy()
     data.index.name = "date"
     data.insert(0, "zone_id", zone_id)
