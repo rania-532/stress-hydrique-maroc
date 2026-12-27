@@ -78,7 +78,7 @@ button { cursor: pointer; }
 @media (max-width: 560px) { .quality-cards { grid-template-columns: 1fr !important; } }
 .decision-page { display: flex; flex-direction: column; }
 .decision-page > .decision-note { order: 1; }
-.decision-page > .decision-hero { order: 2; }
-.decision-page > .decision-grid { order: 3; }
-.decision-page > .action-guide { order: 4; }
+.decision-page > .action-guide { order: 2; margin-top: 18px; margin-bottom: 26px; }
+.decision-page > .decision-hero { order: 3; margin-top: 0; margin-bottom: 30px; }
+.decision-page > .decision-grid { order: 4; }
 .decision-page > .decision-footnote { order: 5; }
