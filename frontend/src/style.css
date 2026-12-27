@@ -69,3 +69,10 @@ button { cursor: pointer; }
 @media (max-width: 560px) { .quality-cards { grid-template-columns: 1fr; } }
 .zone-context { display: grid; gap: 7px; margin-top: 18px; padding: 16px 18px; color: #25535a; border: 1px solid #bce3dd; border-radius: 15px; background: #eaf8f6; box-shadow: 0 8px 20px #173b6308; font-size: 12px; line-height: 1.45; }.zone-context > strong { color: #173b63; font-size: 14px; }.zone-context > span { color: #55707b; }.zone-context dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 4px 0 0; }.zone-context dl div { padding-left: 12px; border-left: 2px solid #8ed2c8; }.zone-context dt { color: #718590; font-size: 10px; font-weight: 800; letter-spacing: .45px; text-transform: uppercase; }.zone-context dd { margin: 3px 0 0; color: #25535a; font-size: 12px; }
 @media (max-width: 900px) { .zone-context dl { grid-template-columns: 1fr; gap: 8px; } }
+.quality-cards { width: 100%; max-width: none !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.quality-family-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px; }
+.quality-family-grid article { min-width: 0; padding: 12px; }
+.quality-family-head { align-items: flex-start; }
+.quality-family-head strong { font-size: 12px; line-height: 1.2; }
+@media (max-width: 760px) { .quality-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .quality-family-grid { grid-template-columns: 1fr !important; } }
+@media (max-width: 560px) { .quality-cards { grid-template-columns: 1fr !important; } }
