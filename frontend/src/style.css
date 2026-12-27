@@ -64,5 +64,8 @@ button { cursor: pointer; }
 @media (max-width: 560px) { .quality-family-grid { grid-template-columns: 1fr; }.quality-method { align-items: flex-start; flex-direction: column; } }
 .source-explanation { display: flex; gap: 10px; margin: 12px 0 17px; padding: 14px 16px; color: #25535a; border: 1px solid #bce3dd; border-radius: 12px; background: #eaf8f6; font-size: 12px; line-height: 1.5; }.source-explanation strong { color: #173b63; }.source-card small { display: block; margin: 5px 0; color: #9aaab2; font-size: 11px; }.source-card a { display: block; margin-top: 7px; }
 @media (max-width: 560px) { .source-explanation { align-items: flex-start; flex-direction: column; } }
+.quality-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; }
+@media (max-width: 900px) { .quality-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .quality-cards { grid-template-columns: 1fr; } }
 .zone-context { display: grid; gap: 7px; margin-top: 18px; padding: 16px 18px; color: #25535a; border: 1px solid #bce3dd; border-radius: 15px; background: #eaf8f6; box-shadow: 0 8px 20px #173b6308; font-size: 12px; line-height: 1.45; }.zone-context > strong { color: #173b63; font-size: 14px; }.zone-context > span { color: #55707b; }.zone-context dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 4px 0 0; }.zone-context dl div { padding-left: 12px; border-left: 2px solid #8ed2c8; }.zone-context dt { color: #718590; font-size: 10px; font-weight: 800; letter-spacing: .45px; text-transform: uppercase; }.zone-context dd { margin: 3px 0 0; color: #25535a; font-size: 12px; }
 @media (max-width: 900px) { .zone-context dl { grid-template-columns: 1fr; gap: 8px; } }
