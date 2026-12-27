@@ -38,6 +38,7 @@ def cmd_ingest_weather(args) -> int:
 def cmd_ingest_modis(args) -> int:
     from .ingestion import appeears
 
+    config.load_environment()
     points = [
         {"id": p.id, "category": z.id, "latitude": p.lat, "longitude": p.lon}
         for z in config.load_zones(status="noyau").values()

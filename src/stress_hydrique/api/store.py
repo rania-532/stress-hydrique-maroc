@@ -94,4 +94,40 @@ def quality() -> dict:
 
 
 def sources() -> list[dict]:
-    return [source for source in config.load_sources() if source.get("status") == "verified"]
+    usage = {
+        "open_meteo_era5": ("active_current", "Source météo utilisée pour les jeux Gold et les modèles affichés."),
+        "modis_mod13q1": ("active_current", "Source satellite utilisée pour les indicateurs de végétation."),
+        "nasa_power": (
+            "alternative_available",
+            "Connecteur actif, utilisable comme scénario météo alternatif ; non utilisé dans le Gold courant.",
+        ),
+        "datagouv_rain_stations": (
+            "quality_only",
+            "Fichiers parsés et contrôlés ; pas encore intégrés aux indicateurs Gold.",
+        ),
+        "datagouv_production_vegetale": (
+            "parsed_if_present",
+            "Parser disponible ; utilisé seulement si le fichier est présent dans les données brutes.",
+        ),
+        "datagouv_indicateurs": (
+            "parsed_if_present",
+            "Parser disponible pour la réconciliation agricole ; non utilisé dans le modèle courant.",
+        ),
+        "datagouv_dams_tensift": (
+            "not_usable",
+            "Source conservée au registre, mais période insuffisante pour le modèle.",
+        ),
+        "chirps_v3": ("to_test", "Source déclarée pour un futur test de comparaison pluviométrique."),
+        "faostat": ("to_test", "Source déclarée pour un futur enrichissement des rendements nationaux."),
+    }
+    result = []
+    for source in config.load_sources():
+        item = dict(source)
+        status, note = usage.get(
+            source.get("id"),
+            ("catalog_only", "Source présente dans le registre, sans branche active dans le pipeline."),
+        )
+        item["pipeline_status"] = status
+        item["pipeline_note"] = note
+        result.append(item)
+    return result
